@@ -4,6 +4,7 @@
 #include <cinttypes>
 #include <cstdio>
 #include <cstring>
+#include <limits>
 
 namespace binlog {
 namespace detail {
@@ -47,14 +48,15 @@ OstreamBuffer& OstreamBuffer::operator<<(bool b)
 OstreamBuffer& OstreamBuffer::operator<<(double v)
 {
   reserve(64);
-  _p += snprintf(_p, 64, "%g", v);
+  // _p += snprintf(_p, 64, "%g", v);
+  _p += snprintf(_p, 64, "%.*g", std::numeric_limits<double>::max_digits10 + 1, v);
   return *this;
 }
 
 OstreamBuffer& OstreamBuffer::operator<<(long double v)
 {
   reserve(128);
-  _p += snprintf(_p, 128, "%Lg", v);
+  _p += snprintf(_p, 128, "%.*Lg", std::numeric_limits<long double>::max_digits10 + 1, v);
   return *this;
 }
 
